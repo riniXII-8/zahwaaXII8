@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio - Rini Agustiani</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    * {
+      scroll-behavior: smooth;
+    }
+    
+    .font-heading {
+      font-family: 'Playfair Display', serif;
+    }
+    
+    .font-body {
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .card-hover {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-8px);
+    }
+    
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.6;
+      animation: float 8s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-20px) scale(1.05); }
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .animate-fade-in {
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+    
+    .skill-bar {
+      background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+      transition: width 1s ease-out;
+    }
+    
+    .nav-link {
+      position: relative;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    
+    .glass {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+<body class="h-full font-body bg-slate-50 text-slate-800">
+  <div id="app-wrapper" class="w-full h-full overflow-auto">
+    
+    <!-- Background Decorations -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden">
+      <div class="blob w-96 h-96 bg-purple-300 top-0 -left-48"></div>
+      <div class="blob w-80 h-80 bg-indigo-300 top-1/3 -right-40" style="animation-delay: -2s;"></div>
+      <div class="blob w-72 h-72 bg-pink-300 bottom-0 left-1/4" style="animation-delay: -4s;"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass border-b border-white/20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4">
+        <div class="flex items-center justify-between">
+          <a href="#home" class="font-heading text-xl sm:text-2xl font-bold gradient-text" id="nav-name">Rini Agustiani</a>
+          
+          <!-- Mobile Menu Button -->
+          <button id="mobile-menu-btn" class="sm:hidden p-2 rounded-lg hover:bg-white/50 transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+          
+          <!-- Desktop Menu -->
+          <div class="hidden sm:flex items-center gap-8">
+            <a href="#home" class="nav-link text-slate-600 hover:text-slate-900 font-medium transition-colors">Home</a>
+            <a href="#about" class="nav-link text-slate-600 hover:text-slate-900 font-medium transition-colors">About</a>
+            <a href="#skills" class="nav-link text-slate-600 hover:text-slate-900 font-medium transition-colors">Skills</a>
+            <a href="#portfolio" class="nav-link text-slate-600 hover:text-slate-900 font-medium transition-colors">Portfolio</a>
+            <a href="#contact" class="nav-link text-slate-600 hover:text-slate-900 font-medium transition-colors">Contact</a>
+          </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="sm:hidden hidden pt-4 pb-2">
+          <div class="flex flex-col gap-3">
+            <a href="#home" class="px-4 py-2 rounded-lg hover:bg-white/50 text-slate-600 font-medium transition-colors">Home</a>
+            <a href="#about" class="px-4 py-2 rounded-lg hover:bg-white/50 text-slate-600 font-medium transition-colors">About</a>
+            <a href="#skills" class="px-4 py-2 rounded-lg hover:bg-white/50 text-slate-600 font-medium transition-colors">Skills</a>
+            <a href="#portfolio" class="px-4 py-2 rounded-lg hover:bg-white/50 text-slate-600 font-medium transition-colors">Portfolio</a>
+            <a href="#contact" class="px-4 py-2 rounded-lg hover:bg-white/50 text-slate-600 font-medium transition-colors">Contact</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center pt-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <div class="animate-fade-in" style="animation-delay: 0.2s;">
+            <p class="text-indigo-600 font-medium mb-3 tracking-wide" id="tagline-text">✨ Membangun karya digital yang kreatif dan bermanfaat</p>
+            <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 mb-4 leading-tight">
+              Halo, Saya <br><span class="gradient-text" id="hero-name">Rini Agustiani</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 mb-3 font-medium" id="hero-role">Web Developer Pemula | Desain Grafis | Pelajar Kreatif</p>
+            <p class="text-slate-500 mb-8 leading-relaxed max-w-lg">
+              Halo! Saya Rini Agustiani, seorang pelajar yang memiliki minat di bidang pengembangan web dan desain grafis. Saya senang mempelajari hal baru, membuat karya kreatif, dan mengembangkan kemampuan di dunia digital.
+            </p>
+            <div class="flex flex-wrap gap-4">
+              <a href="#portfolio" class="group inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-medium rounded-full shadow-lg shadow-indigo-500/30 hover:shadow-xl hover:shadow-indigo-500/40 transition-all duration-300 hover:-translate-y-1">
+                <span>👉 Lihat Portofolio</span>
+                <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                </svg>
+              </a>
+              <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 bg-white text-slate-700 font-medium rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-slate-200">
+                <span>👉 Hubungi Saya</span>
+              </a>
+            </div>
+          </div>
+          
+          <div class="animate-fade-in flex justify-center lg:justify-end" style="animation-delay: 0.4s;">
+            <div class="relative">
+              <div class="w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-2xl shadow-purple-500/30">
+                <div class="w-56 h-56 sm:w-72 sm:h-72 rounded-full bg-white flex items-center justify-center">
+                  <span class="text-7xl sm:text-8xl">👩‍💻</span>
+                </div>
+              </div>
+              <div class="absolute -top-4 -right-4 w-20 h-20 bg-yellow-400 rounded-2xl flex items-center justify-center shadow-lg animate-bounce" style="animation-duration: 3s;">
+                <span class="text-3xl">🎨</span>
+              </div>
+              <div class="absolute -bottom-4 -left-4 w-16 h-16 bg-pink-400 rounded-2xl flex items-center justify-center shadow-lg animate-bounce" style="animation-duration: 2.5s; animation-delay: 0.5s;">
+                <span class="text-2xl">💻</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="relative py-20 sm:py-28">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-16">
+          <span class="text-indigo-600 font-medium tracking-wide">TENTANG SAYA</span>
+          <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 mt-2">Kenali Saya Lebih Dekat</h2>
+        </div>
+        
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <div class="order-2 lg:order-1">
+            <div class="bg-white rounded-3xl p-8 shadow-xl shadow-slate-200/50 border border-slate-100">
+              <h3 class="font-heading text-2xl font-bold text-slate-900 mb-4">Halo! 👋</h3>
+              <p class="text-slate-600 leading-relaxed mb-4">
+                Saya adalah seorang pelajar yang memiliki ketertarikan besar pada dunia teknologi dan desain. Saya senang belajar membuat website sederhana dan desain visual yang menarik. Bagi saya, kreativitas dan kemauan belajar adalah kunci untuk berkembang.
+              </p>
+              <p class="text-slate-600 leading-relaxed mb-4">
+                Saya memiliki pengalaman berorganisasi sebagai <span class="font-semibold text-indigo-600">bendahara di kegiatan ekstrakurikuler</span>, yang melatih saya menjadi pribadi yang teliti, bertanggung jawab, dan disiplin.
+              </p>
+              <p class="text-slate-600 leading-relaxed">
+                Tujuan saya adalah terus mengembangkan kemampuan di bidang web development dan desain grafis agar dapat menghasilkan karya yang bermanfaat.
+              </p>
+              
+              <div class="mt-8 flex flex-wrap gap-3">
+                <span class="px-4 py-2 bg-indigo-50 text-indigo-700 rounded-full text-sm font-medium">🎯 Fokus & Teliti</span>
+                <span class="px-4 py-2 bg-purple-50 text-purple-700 rounded-full text-sm font-medium">💡 Kreatif</span>
+                <span class="px-4 py-2 bg-pink-50 text-pink-700 rounded-full text-sm font-medium">🤝 Team Player</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="order-1 lg:order-2 flex justify-center">
+            <div class="relative">
+              <div class="w-72 h-80 sm:w-80 sm:h-96 bg-gradient-to-br from-indigo-100 to-purple-100 rounded-3xl flex items-center justify-center">
+                <span class="text-9xl">🌟</span>
+              </div>
+              <div class="absolute -bottom-6 -right-6 bg-white rounded-2xl p-4 shadow-xl border border-slate-100">
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-xl flex items-center justify-center">
+                    <span class="text-white text-xl">📚</span>
+                  </div>
+                  <div>
+                    <p class="text-sm text-slate-500">Status</p>
+                    <p class="font-semibold text-slate-800">Pelajar Aktif</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="relative py-20 sm:py-28 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-16">
+          <span class="text-indigo-600 font-medium tracking-wide">KEAHLIAN</span>
+          <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 mt-2">Kemampuan Saya</h2>
+        </div>
+        
+        <div class="grid md:grid-cols-2 gap-8">
+          <!-- Hard Skills -->
+          <div class="bg-gradient-to-br from-slate-50 to-indigo-50 rounded-3xl p-8 border border-slate-100">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-12 h-12 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-xl flex items-center justify-center">
+                <span class="text-white text-xl">💻</span>
+              </div>
+              <h3 class="font-heading text-xl font-bold text-slate-900">Hard Skills</h3>
+            </div>
+            
+            <div class="space-y-5">
+              <div>
+                <div class="flex justify-between mb-2">
+                  <span class="font-medium text-slate-700">HTML Dasar</span>
+                  <span class="text-indigo-600 font-medium">70%</span>
+                </div>
+                <div class="h-3 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="skill-bar h-full rounded-full" style="width: 70%;"></div>
+                </div>
+              </div>
+              
+              <div>
+                <div class="flex justify-between mb-2">
+                  <span class="font-medium text-slate-700">CSS Dasar</span>
+                  <span class="text-indigo-600 font-medium">65%</span>
+                </div>
+                <div class="h-3 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="skill-bar h-full rounded-full" style="width: 65%;"></div>
+                </div>
+              </div>
+              
+              <div>
+                <div class="flex justify-between mb-2">
+                  <span class="font-medium text-slate-700">Desain Grafis (Canva/Corel/Photoshop)</span>
+                  <span class="text-indigo-600 font-medium">80%</span>
+                </div>
+                <div class="h-3 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="skill-bar h-full rounded-full" style="width: 80%;"></div>
+                </div>
+              </div>
+              
+              <div>
+                <div class="flex justify-between mb-2">
+                  <span class="font-medium text-slate-700">Microsoft Office</span>
+                  <span class="text-indigo-600 font-medium">85%</span>
+                </div>
+                <div class="h-3 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="skill-bar h-full rounded-full" style="width: 85%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Soft Skills -->
+          <div class="bg-gradient-to-br from-slate-50 to-purple-50 rounded-3xl p-8 border border-slate-100">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center">
+                <span class="text-white text-xl">🌱</span>
+              </div>
+              <h3 class="font-heading text-xl font-bold text-slate-900">Soft Skills</h3>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-4">
+              <div class="card-hover bg-white rounded-2xl p-5 shadow-md border border-slate-100 text-center">
+                <span class="text-3xl mb-3 block">💬</span>
+                <p class="font-medium text-slate-800">Komunikasi yang baik</p>
+              </div>
+              
+              <div class="card-hover bg-white rounded-2xl p-5 shadow-md border border-slate-100 text-center">
+                <span class="text-3xl mb-3 block">🤝</span>
+                <p class="font-medium text-slate-800">Kerja sama tim</p>
+              </div>
+              
+              <div class="card-hover bg-white rounded-2xl p-5 shadow-md border border-slate-100 text-center">
+                <span class="text-3xl mb-3 block">💡</span>
+                <p class="font-medium text-slate-800">Kreatif</p>
+              </div>
+              
+              <div class="card-hover bg-white rounded-2xl p-5 shadow-md border border-slate-100 text-center">
+                <span class="text-3xl mb-3 block">✅</span>
+                <p class="font-medium text-slate-800">Teliti & Bertanggung jawab</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="relative py-20 sm:py-28">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-16">
+          <span class="text-indigo-600 font-medium tracking-wide">PORTOFOLIO</span>
+          <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 mt-2">Proyek Saya</h2>
+        </div>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Project 1 -->
+          <div class="card-hover bg-white rounded-3xl overflow-hidden shadow-xl shadow-slate-200/50 border border-slate-100">
+            <div class="h-48 bg-gradient-to-br from-indigo-400 to-purple-500 flex items-center justify-center">
+              <span class="text-6xl">🎨</span>
+            </div>
+            <div class="p-6">
+              <span class="text-xs font-semibold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">DESAIN</span>
+              <h3 class="font-heading text-xl font-bold text-slate-900 mt-3 mb-2">Desain Poster Kegiatan Sekolah</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                Membuat desain poster menggunakan Canva untuk kegiatan sekolah dengan tampilan menarik dan informatif.
+              </p>
+            </div>
+          </div>
+          
+          <!-- Project 2 -->
+          <div class="card-hover bg-white rounded-3xl overflow-hidden shadow-xl shadow-slate-200/50 border border-slate-100">
+            <div class="h-48 bg-gradient-to-br from-purple-400 to-pink-500 flex items-center justify-center">
+              <span class="text-6xl">💻</span>
+            </div>
+            <div class="p-6">
+              <span class="text-xs font-semibold text-purple-600 bg-purple-50 px-3 py-1 rounded-full">WEB DEV</span>
+              <h3 class="font-heading text-xl font-bold text-slate-900 mt-3 mb-2">Website Sederhana HTML & CSS</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                Membuat website sederhana menggunakan HTML dan CSS sebagai latihan dasar web development.
+              </p>
+            </div>
+          </div>
+          
+          <!-- Project 3 -->
+          <div class="card-hover bg-white rounded-3xl overflow-hidden shadow-xl shadow-slate-200/50 border border-slate-100">
+            <div class="h-48 bg-gradient-to-br from-pink-400 to-rose-500 flex items-center justify-center">
+              <span class="text-6xl">📱</span>
+            </div>
+            <div class="p-6">
+              <span class="text-xs font-semibold text-pink-600 bg-pink-50 px-3 py-1 rounded-full">SOCIAL MEDIA</span>
+              <h3 class="font-heading text-xl font-bold text-slate-900 mt-3 mb-2">Desain Feed Instagram</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                Mendesain beberapa feed Instagram bertema edukasi dan promosi menggunakan konsep visual yang rapi.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="relative py-20 sm:py-28 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-16">
+          <span class="text-indigo-600 font-medium tracking-wide">PENGALAMAN & PRESTASI</span>
+          <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 mt-2">Perjalanan Saya</h2>
+        </div>
+        
+        <div class="grid md:grid-cols-2 gap-8">
+          <!-- Experience -->
+          <div class="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-3xl p-8 border border-slate-100">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-12 h-12 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-xl flex items-center justify-center">
+                <span class="text-white text-xl">👩‍💼</span>
+              </div>
+              <h3 class="font-heading text-xl font-bold text-slate-900">Pengalaman Organisasi</h3>
+            </div>
+            
+            <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-100">
+              <div class="flex items-start gap-4">
+                <div class="w-14 h-14 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <span class="text-2xl">💰</span>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-slate-900 text-lg">Bendahara Ekstrakurikuler</h4>
+                  <p class="text-slate-600 mt-2 leading-relaxed">
+                    Bertugas mengelola keuangan kegiatan dengan teliti dan bertanggung jawab. Pengalaman ini melatih kedisiplinan dan ketelitian dalam bekerja.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Achievements -->
+          <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-3xl p-8 border border-slate-100">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center">
+                <span class="text-white text-xl">🏆</span>
+              </div>
+              <h3 class="font-heading text-xl font-bold text-slate-900">Sertifikat & Prestasi</h3>
+            </div>
+            
+            <div class="space-y-4">
+              <div class="bg-white rounded-2xl p-5 shadow-md border border-slate-100 flex items-center gap-4">
+                <div class="w-12 h-12 bg-gradient-to-br from-green-400 to-emerald-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <span class="text-xl">📜</span>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-slate-900">Sertifikat Kegiatan Sekolah</h4>
+                  <p class="text-slate-500 text-sm">Partisipasi aktif dalam kegiatan sekolah</p>
+                </div>
+              </div>
+              
+              <div class="bg-white rounded-2xl p-5 shadow-md border border-slate-100 flex items-center gap-4">
+                <div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-cyan-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <span class="text-xl">🎖️</span>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-slate-900">Partisipasi Lomba</h4>
+                  <p class="text-slate-500 text-sm">Mengikuti berbagai kompetisi desain</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="relative py-20 sm:py-28">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-16">
+          <span class="text-indigo-600 font-medium tracking-wide">KONTAK</span>
+          <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 mt-2">Hubungi Saya</h2>
+          <p class="text-slate-600 mt-4 max-w-xl mx-auto">
+            Jika ingin bekerja sama atau bertanya, silakan hubungi saya melalui:
+          </p>
+        </div>
+        
+        <div class="grid sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
+          <!-- Email -->
+          <a href="mailto:riniagustiani954@gmail.com" class="card-hover bg-white rounded-3xl p-8 shadow-xl shadow-slate-200/50 border border-slate-100 text-center group">
+            <div class="w-16 h-16 bg-gradient-to-br from-red-400 to-pink-500 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+              <span class="text-3xl">📧</span>
+            </div>
+            <h3 class="font-semibold text-slate-900 mb-2">Email</h3>
+            <p class="text-indigo-600 text-sm break-all" id="contact-email">riniagustiani954@gmail.com</p>
+          </a>
+          
+          <!-- WhatsApp -->
+          <a href="https://wa.me/6289699685147" target="_blank" rel="noopener noreferrer" class="card-hover bg-white rounded-3xl p-8 shadow-xl shadow-slate-200/50 border border-slate-100 text-center group">
+            <div class="w-16 h-16 bg-gradient-to-br from-green-400 to-emerald-500 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+              <span class="text-3xl">📱</span>
+            </div>
+            <h3 class="font-semibold text-slate-900 mb-2">WhatsApp</h3>
+            <p class="text-indigo-600 text-sm" id="contact-whatsapp">089699685147</p>
+          </a>
+          
+          <!-- Instagram -->
+          <a href="https://instagram.com/riingstn" target="_blank" rel="noopener noreferrer" class="card-hover bg-white rounded-3xl p-8 shadow-xl shadow-slate-200/50 border border-slate-100 text-center group">
+            <div class="w-16 h-16 bg-gradient-to-br from-purple-400 to-pink-500 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+              <span class="text-3xl">📷</span>
+            </div>
+            <h3 class="font-semibold text-slate-900 mb-2">Instagram</h3>
+            <p class="text-indigo-600 text-sm" id="contact-instagram">@riingstn</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white py-12">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center">
+          <h3 class="font-heading text-2xl font-bold mb-4" id="footer-name">Rini Agustiani</h3>
+          <p class="text-slate-400 mb-6">Membangun karya digital yang kreatif dan bermanfaat</p>
+          
+          <div class="flex justify-center gap-4 mb-8">
+            <a href="mailto:riniagustiani954@gmail.com" class="w-10 h-10 bg-slate-800 hover:bg-indigo-600 rounded-full flex items-center justify-center transition-colors">
+              <span>📧</span>
+            </a>
+            <a href="https://wa.me/6289699685147" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-slate-800 hover:bg-green-600 rounded-full flex items-center justify-center transition-colors">
+              <span>📱</span>
+            </a>
+            <a href="https://instagram.com/riingstn" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-slate-800 hover:bg-pink-600 rounded-full flex items-center justify-center transition-colors">
+              <span>📷</span>
+            </a>
+          </div>
+          
+          <div class="border-t border-slate-800 pt-8">
+            <p class="text-slate-500">© <span id="footer-year">Rini Agustiani</span> – 2026</p>
+            <p class="text-slate-600 text-sm mt-2">Follow me on Instagram: <a href="https://instagram.com/riingstn" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:text-indigo-300" id="footer-instagram">@riingstn</a></p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const defaultConfig = {
+      nama: "Rini Agustiani",
+      tagline: "Membangun karya digital yang kreatif dan bermanfaat",
+      peran: "Web Developer Pemula | Desain Grafis | Pelajar Kreatif",
+      email: "riniagustiani954@gmail.com",
+      whatsapp: "089699685147",
+      instagram: "@riingstn",
+      primary_color: "#6366f1",
+      secondary_color: "#a855f7",
+      background_color: "#f8fafc",
+      text_color: "#1e293b",
+      accent_color: "#ec4899",
+      font_family: "Poppins",
+      font_size: 16
+    };
+
+    let config = { ...defaultConfig };
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Close mobile menu when clicking a link
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    async function onConfigChange(cfg) {
+      config = { ...defaultConfig, ...cfg };
+      
+      // Update name elements
+      const nama = config.nama || defaultConfig.nama;
+      document.getElementById('nav-name').textContent = nama;
+      document.getElementById('hero-name').textContent = nama;
+      document.getElementById('footer-name').textContent = nama;
+      document.getElementById('footer-year').textContent = nama;
+      
+      // Update tagline
+      const tagline = config.tagline || defaultConfig.tagline;
+      document.getElementById('tagline-text').textContent = `✨ ${tagline}`;
+      
+      // Update role
+      const peran = config.peran || defaultConfig.peran;
+      document.getElementById('hero-role').textContent = peran;
+      
+      // Update contact info
+      const email = config.email || defaultConfig.email;
+      document.getElementById('contact-email').textContent = email;
+      
+      const whatsapp = config.whatsapp || defaultConfig.whatsapp;
+      document.getElementById('contact-whatsapp').textContent = whatsapp;
+      
+      const instagram = config.instagram || defaultConfig.instagram;
+      document.getElementById('contact-instagram').textContent = instagram;
+      document.getElementById('footer-instagram').textContent = instagram;
+      
+      // Update font
+      const fontFamily = config.font_family || defaultConfig.font_family;
+      document.body.style.fontFamily = `${fontFamily}, Poppins, sans-serif`;
+      
+      // Update font size
+      const fontSize = config.font_size || defaultConfig.font_size;
+      document.documentElement.style.fontSize = `${fontSize}px`;
+    }
+
+    function mapToCapabilities(cfg) {
+      return {
+        recolorables: [
+          {
+            get: () => cfg.background_color || defaultConfig.background_color,
+            set: (value) => {
+              cfg.background_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => cfg.secondary_color || defaultConfig.secondary_color,
+            set: (value) => {
+              cfg.secondary_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ secondary_color: value });
+            }
+          },
+          {
+            get: () => cfg.text_color || defaultConfig.text_color,
+            set: (value) => {
+              cfg.text_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => cfg.primary_color || defaultConfig.primary_color,
+            set: (value) => {
+              cfg.primary_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ primary_color: value });
+            }
+          },
+          {
+            get: () => cfg.accent_color || defaultConfig.accent_color,
+            set: (value) => {
+              cfg.accent_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ accent_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => cfg.font_family || defaultConfig.font_family,
+          set: (value) => {
+  
